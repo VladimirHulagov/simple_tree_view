@@ -4,7 +4,7 @@ import { TreeNodeComponent } from './TreeNode';
 import { Connection as ConnectionComponent } from './Connection';
 import { Controls } from './Controls';
 import { Modal } from './Modal';
-import { groupByLevel, getNodeSize } from './utils/positions';
+import { groupByLevel } from './utils/positions';
 import styles from './styles.module.css';
 
 export interface TreeProps extends SimpleTreeProps {
@@ -67,11 +67,6 @@ export const Tree: React.FC<TreeProps> = ({
       offsetIndex: connectionOffsets.get(conn.id) || 0,
     }));
   }, [connections, connectionOffsets]);
-
-  const selectedNode = useMemo(
-    () => nodes.find((n) => n.id === selectedNodeId) || null,
-    [nodes, selectedNodeId]
-  );
 
   const announce = useCallback((message: string) => {
     if (announcementRef.current) {
