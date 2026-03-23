@@ -153,71 +153,117 @@ Modal dialog for rich node editing:
 ### Selection
 - Click node: Select node, show selection highlight
 - Ctrl+Click: Multi-select nodes (for bulk operations)
-- Double-click simple node: Enter inline edit mode
-- Double-click rich node: Open modal
-- Click connection: Select connection for deletion
-
+- Click connection: Select connection
 - Click background: Deselect all
-- Keyboard: Escape to exit modes, focus nodes
-- Escape: Exit connection mode
 
-- Enter: Exit connection mode
-- Arrow keys: Navigate nodes
+### Editing
+- Double-click simple node: Enter inline edit mode
+- Double-click rich node: Open modal editor
+- Press Enter: Save inline edit
+- Press Escape: Cancel inline edit
 
-- Home/End: Jump to first/last node
-- Ctrl+Home: Jump to root
-- Tab: Move to next sibling
-- Shift+Tab: Move between siblings
-- Space: Toggle connection mode
-- Ctrl:Arrow keys: Navigate connections
-- Enter: Connect mode
-- Click source node: Start connection
-- Click target node: Complete connection
-- Press Delete or Backspace to delete connection
-- Escape: Cancel connection mode
-- Press Enter: Confirm connection
-- Drag & Drop
-- Mouse down on node: Start drag
-- Mouse move: Update node position
-- Mouse up: End drag, save position
-- Rich nodes: Disabled drag, open modal instead
-- Keyboard shortcuts in modal:
-  - Enter: Save changes
-  - Escape: Cancel
-  - Tab: Move between fields
-  - Space: Quick focus
-
-- Arrow keys: Navigate fields
-
-- Modal overlay: Click to close
-- Keyboard: Full support in modal (Enter to confirm, Escape to cancel)
-- Rich nodes: Additional keyboard shortcuts
-  - Ctrl+S: Save changes
-  - Ctrl+Enter: Confirm save
-
-  - Delete: Delete selected node/connection
-
-- Connection Mode
-  - Click "Connect" button: Enter connection mode
-- Click source node (highlighted)
-- Click target node (highlighted)
-- Connection line drawn between nodes
-- Press Enter or Create connection
-- Press Delete or Delete connection
-- Press Escape to cancel
+### Connection Mode
+- Click "Connect" button in toolbar: Enter connection mode
+- Click source node: Mark as connection start (highlighted)
+- Click target node: Create connection
+- Press Escape: Cancel connection mode
 - Background click: Exit connection mode
+- Visual feedback: Source node highlighted, cursor changes
 
-- Delete Connection Mode
-  - Click connection to select it
-- Press Delete to delete
-- Press Escape to cancel
-- Background click: Deselect connection
-- Click "Connect" button again to re-enter connection mode
-- Click different connection to delete a different one
+### Delete Mode
+- Select node/connection first
+- Press Delete/Backspace: Delete selected item
+- Click delete button in toolbar: Delete selected item
+- Press Escape: Deselect
 
-- Right-click: Delete menu with options
-- Press Delete: Delete connection
-- Press Escape to cancel
+### Drag & Drop
+- Mouse down on node: Start drag
+- Mouse move: Update node position, connections redraw in real-time
+- Mouse up: End drag, save position
+- Rich nodes: Drag disabled (double-click opens modal)
+- During drag: Node semi-transparent, connections animate
+
+### Modal (Rich Nodes)
+- Open: Double-click rich node
+- Fields: Title, description, status, icon selector
+- Save: Enter or Ctrl+Enter or click Save button
+- Cancel: Escape or click Cancel/overlay
+- Tab: Move between fields
+
+### Keyboard Navigation
+- Arrow keys: Navigate between nodes (up/down: parent/child, left/right: siblings)
+- Home: Jump to first visible node
+- End: Jump to last visible node
+- Ctrl+Home: Jump to root node
+- Tab: Move to next sibling
+- Shift+Tab: Move to previous sibling
+- Space: Toggle connection mode
+- Ctrl+Arrow keys: Navigate between connections
+
+## Edge Cases & Validation
+
+### Empty Tree
+- Show placeholder: "Add your first node" with Add button
+- Center placeholder in container
+
+### Validation Rules
+- Self-connections: Prevented (node cannot connect to itself)
+- Duplicate connections: Prevented (same from/to pair)
+- Orphan nodes: Allowed (nodes without connections)
+- Single node: Displayed normally
+
+### Error Handling
+- Invalid drag position: Clamp to container bounds
+- Missing parent: Node becomes orphan (no error)
+- Connection to deleted node: Connection removed automatically
+
+### Performance
+- 20 nodes: Full render, no optimization needed
+- 100 nodes: All nodes rendered, connections cached
+- 100+ nodes: Future - consider virtualization (react-window)
+
+## Position Calculation Algorithm
+
+### Layout Strategy: Top-Down Tree
+```
+1. Start at root (x: padding, y: padding)
+2. For each level:
+   a. Calculate total width needed for all nodes at this level
+   b. Center children under parent
+   c. Apply horizontal spacing between siblings
+   d. Apply vertical spacing to next level
+3. Recursively position all descendants
+```
+
+### Spacing Constants
+- Vertical gap: 50px between levels
+- Horizontal gap: 100px between siblings
+- Container padding: 20px
+
+### Algorithm (Pseudocode)
+```typescript
+function calculatePositions(root: TreeNode, nodes: Map<string, TreeNode>): void {
+  const levelNodes = groupByLevel(nodes);
+  let y = PADDING;
+  
+  for (const level of levelNodes) {
+    const levelWidth = level.length * (NODE_WIDTH + H_GAP) - H_GAP;
+    let x = (containerWidth - levelWidth) / 2;
+    
+    for (const node of level) {
+      node.x = x;
+      node.y = y;
+      x += NODE_WIDTH + H_GAP;
+    }
+    y += NODE_HEIGHT + V_GAP;
+  }
+}
+```
+
+### Multiple Connections Between Same Nodes
+- Each connection offset by 8px vertically
+- Visual distinction: Different dash patterns optional
+- Max 3 connections between same pair (practical limit)
 
 ## Visual Design
 ### Nodes
@@ -255,70 +301,37 @@ Modal dialog for rich node editing:
 ```
 
 ## Styling Approach
-CSS modules for component styles:
-- BEM (Block Element Modifier) syntax
-- Variables for theming
-- Scoped selectors for state variations
-- Mobile-responsive adjustments
-- Dark mode support via CSS variables
-- Accessibility: High contrast mode, focus indicators
-- Keyboard navigation support
+
+### CSS Modules
+- BEM syntax for class names
+- Scoped selectors prevent conflicts
+- CSS variables for theming
+
+### Accessibility
+- High contrast mode support
+- Visible focus indicators
 - Screen reader announcements
 
-- No default color dependencies
-- Customizable via CSS variables
-- Minimal runtime overhead
-- Good performance with React's virtual DOM
+### Dark Mode
+```css
+.dark-theme {
+  --node-bg: #2d2d2d;
+  --node-text: #e0e0e0;
+  --node-border: #444444;
+}
+```
 
-- Easy integration with existing projects
+### Integration
+- **QADD**: Import CSS module directly, use CSS variables
+- **Adhocracy Plus**: Override CSS variables in parent stylesheet
 
-- No build step required for QADD
-- Simple import for adhocracy Plus
+## State Management
 
-- CSS file copy or import
-- Supports theming through CSS variables
+### Component Props
+- All state managed by parent component
+- Component is stateless (controlled component)
+- Callbacks for all mutations
 
-- Follows existing patterns in each project
-
-- For QADD: Inline styles
-- For adhocracy Plus: Override CSS variables for custom styling
-- Example: `--node-bg: #f5f5f5` for dark theme
-
-- Dark mode: `--node-bg: #2d2d2d2; --node-text: #e0e0e0`
-
- for dark theme in adhocracy-plus
-- Integration via React Context
-- State managed in wrapper component
-- Use existing Redux store
-- Pass actions as props
-- For QADD: Local state with useState
-- No external state management
-- Performance: Optimized for small trees
-- Rich nodes: Modal with form for rich content editing
-- Performance: Virtualization needed for 100+ nodes
-- Current implementation: All nodes rendered
-- Future: Consider virtualization (react-window) for 100+ nodes
-- Subagents execute independent tasks in parallel
-
-- Large tasks: single subagent per chunk
-- Very large trees: Break into multiple subagents for different sections
-
-- Minimap: dedicated subagent
-- Details panel: dedicated subagent
-- Search: dedicated subagent
-- Zoom/pan: dedicated subagent (future enhancement)
-
-- Keyboard navigation: dedicated subagent
-- Accessibility: dedicated subagent
-- Virtualization: dedicated subagent (for performance)
-- Export/import: dedicated subagent
-- Collaborative editing: dedicated subagent
-- Undo/redo: dedicated subagent
-- Theme: dedicated subagent
-- Testing: subagents for different test scenarios
-- Unit tests: main agent for fast feedback
-- Integration tests: main agent for integration verification
-- Accessibility tests: main agent for accessibility
-- Performance tests: main agent for performance benchmarking
-- Regression tests: main agent for regression prevention
-- E2E tests: main agent for end-to-end testing
+### Integration Patterns
+- **QADD**: Local state with useState, optional Redux
+- **Adhocracy Plus**: Redux Toolkit or local state
