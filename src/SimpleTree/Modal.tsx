@@ -164,14 +164,14 @@ export const Modal: React.FC<ModalProps> = ({ node, isOpen, onSave, onCancel }) 
 
         <div className={styles.modal__footer}>
           <button
-            className={`${styles.btn} ${styles.btn--secondary}`}
+            className={`${styles.btn} ${styles['btn--secondary']}`}
             onClick={onCancel}
             type="button"
           >
             Cancel
           </button>
           <button
-            className={`${styles.btn} ${styles.btn--primary}`}
+            className={`${styles.btn} ${styles['btn--primary']}`}
             onClick={handleSave}
             disabled={!title.trim()}
             type="button"

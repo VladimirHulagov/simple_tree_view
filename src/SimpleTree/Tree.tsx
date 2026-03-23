@@ -364,7 +364,7 @@ export const Tree: React.FC<TreeProps> = ({
           {onAddNode && (
             <button
               type="button"
-              className={`${styles.btn} ${styles.btn--primary}`}
+              className={`${styles.btn} ${styles['btn--primary']}`}
               onClick={handleAddNode}
               style={{ marginTop: '16px' }}
             >
