@@ -60,23 +60,59 @@ export function calculatePositions(
   nodes: TreeNode[],
   connections: Connection[],
   containerWidth: number
-): void {
+): TreeNode[] {
   const levels = groupByLevel(nodes, connections);
   let y = PADDING;
   
-  for (const level of levels) {
+    for (const level of levels) {
     const totalWidth = level.reduce((sum, node) => {
       const size = getNodeSize(node);
       return sum + size.width;
-    }, 0) + (level.length - 1) * HORIZONTAL_GAP;
+    }, 0) + (level.length - 1) * HORIZONTALGap;
     
-    let x = Math.max(PADDING, (containerWidth - totalWidth) / 2);
+    let x = Math.max(PADDING, (containerWidth - totalWidth) / 2)
     
     for (const node of level) {
-      node.x = x;
-      node.y = y;
-      x += getNodeSize(node).width + HORIZONTAL_GAP;
+      node.x = x
+      node.y = y
+      x += getNodeSize(node).width + HORIZONTALGap
     }
+    
+    const maxHeight = Math.max(...level.map(n => getNodeSize(n).height));
+    y += maxHeight + VERTICALGap;
+  }
+}
+
+export function hasDuplicateConnection(nodes: TreeNode[], connections: Connection[]): boolean {
+  const pairs = new Map<string, Connection[]>();
+  const pairKey = `${conn.from}-${conn.to}`;
+  
+  const existing = pairs.get(pairKey);
+  if (existing) {
+    const existing = connections.find(c => c.from === conn.from && c.to === conn.to);
+      if (existing) {
+      return false;
+    }
+  }
+  
+  if (!existing) {
+    const newConnection: Connection = {
+      id: `duplicate-${conn.from}-${conn.to}`,
+      from: conn.from,
+      to: conn.to,
+    });
+  }
+  
+  return newConnection;
+}
+
+
+      
+    const maxHeight = Math.max(...level.map(n => getNodeSize(n).height));
+    y += maxHeight + VERTICAL_GAP;
+          }
+        }
+}
     
     const maxHeight = Math.max(...level.map(n => getNodeSize(n).height));
     y += maxHeight + VERTICAL_GAP;
