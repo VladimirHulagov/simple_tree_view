@@ -1,0 +1,28 @@
+<h2>Какой тип дерева визуализируем?</h2>
+<p class="subtitle">Выберите наиболее близкий вариант</p>
+
+<div class="options">
+  <div class="option" data-choice="hierarchy" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Иерархическое дерево</h3>
+      <p>Классическая структура: один корень, каждый узел имеет одного родителя. Пример: организационная структура, файловая система</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="decision" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Дерево решений</h3>
+      <p>Ветвления с условиями (Да/Нет), разные пути могут сходиться. Пример: бизнес-процессы, алгоритмы принятия решений</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="graph" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Граф с множественными связями</h3>
+      <p>Любой узел может связываться с любым другим. Циклы разрешены. Пример: связи между задачами, схема базы данных</p>
+    </div>
+  </div>
+</div>

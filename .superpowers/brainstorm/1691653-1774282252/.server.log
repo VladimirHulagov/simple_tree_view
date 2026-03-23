@@ -1,0 +1,27 @@
+{"type":"server-started","port":63706,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:63706","screen_dir":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252"}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/tree-type.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      Иерархическое дерево\n      Классическая структура: один корень, каждый узел имеет одного родителя. Пример: организационная структура, файловая система","choice":"hierarchy","id":null,"timestamp":1774282514678}
+{"source":"user-event","type":"click","text":"B\n    \n      Дерево решений\n      Ветвления с условиями (Да/Нет), разные пути могут сходиться. Пример: бизнес-процессы, алгоритмы принятия решений","choice":"decision","id":null,"timestamp":1774282515688}
+{"source":"user-event","type":"click","text":"A\n    \n      Иерархическое дерево\n      Классическая структура: один корень, каждый узел имеет одного родителя. Пример: организационная структура, файловая система","choice":"hierarchy","id":null,"timestamp":1774282516443}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/tech-scale.html"}
+{"source":"user-event","type":"click","text":"1\n    \n      До 20 узлов\n      Маленькое дерево, всё видно на одном экране","choice":"small","id":null,"timestamp":1774282624933}
+{"source":"user-event","type":"click","text":"2\n    \n      20-100 узлов\n      Среднее дерево, нужен скролл или зум","choice":"medium","id":null,"timestamp":1774282626267}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/scale-projects.html"}
+{"source":"user-event","type":"click","text":"1\n    \n      До 20 узлов\n      Маленькое дерево, влезает на экран","choice":"qadd-small","id":null,"timestamp":1774282963286}
+{"source":"user-event","type":"click","text":"2\n    \n      20-100 узлов\n      Среднее","choice":"adhoc-medium","id":null,"timestamp":1774282964827}
+{"source":"user-event","type":"click","text":"3\n    \n      100+ узлов\n      Большое","choice":"adhoc-large","id":null,"timestamp":1774282966370}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/node-content.html"}
+{"source":"user-event","type":"click","text":"B\n    \n      Богатый контент\n      Заголовок + описание + иконки + статусы + метки + действия","choice":"rich","id":null,"timestamp":1774283012852}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/node-content-v2.html"}
+{"source":"user-event","type":"click","text":"B\n    \n      Богатый контент\n      Заголовок + описание + иконки + статусы + метки + действия","choice":"rich","id":null,"timestamp":1774283022142}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/features.html"}
+{"source":"user-event","type":"click","text":"1\n    \n      Редактировать текст узла\n      Клик на узел открывает форму редактирования","choice":"edit-text","id":null,"timestamp":1774283118838}
+{"source":"user-event","type":"click","text":"2\n    \n      Добавлять узлы\n      Кнопка или контекстное меню для создания нового узла","choice":"add-node","id":null,"timestamp":1774283119512}
+{"source":"user-event","type":"click","text":"2\n    \n      Добавлять узлы\n      Кнопка или контекстное меню для создания нового узла","choice":"add-node","id":null,"timestamp":1774283121547}
+{"source":"user-event","type":"click","text":"2\n    \n      Добавлять узлы\n      Кнопка или контекстное меню для создания нового узла","choice":"add-node","id":null,"timestamp":1774283121931}
+{"source":"user-event","type":"click","text":"3\n    \n      Удалять узлы\n      Удаление узла с опцией удаления связанных связей","choice":"delete-node","id":null,"timestamp":1774283123874}
+{"source":"user-event","type":"click","text":"4\n    \n      Создавать связи\n      Drag & drop или режим связывания для соединения узлов","choice":"add-link","id":null,"timestamp":1774283126840}
+{"source":"user-event","type":"click","text":"4\n    \n      Создавать связи\n      Drag & drop или режим связывания для соединения узлов","choice":"add-link","id":null,"timestamp":1774283129477}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/connections.html"}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/connections-v2.html"}
+{"type":"screen-added","file":"/home/lacitis/PROJECTS/DECISION_TREE/simple_tree_view/.superpowers/brainstorm/1691653-1774282252/connections-v3.html"}

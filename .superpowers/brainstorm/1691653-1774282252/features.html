@@ -1,0 +1,54 @@
+<h2>Редактирование и связи между узлами</h2>
+<p class="subtitle">Какие операции нужны?</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="edit-text" onclick="toggleSelect(this)">
+    <div class="letter">1</div>
+    <div class="content">
+      <h3>Редактировать текст узла</h3>
+      <p>Клик на узел открывает форму редактирования</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="add-node" onclick="toggleSelect(this)">
+    <div class="letter">2</div>
+    <div class="content">
+      <h3>Добавлять узлы</h3>
+      <p>Кнопка или контекстное меню для создания нового узла</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="delete-node" onclick="toggleSelect(this)">
+    <div class="letter">3</div>
+    <div class="content">
+      <h3>Удалять узлы</h3>
+      <p>Удаление узла с опцией удаления связанных связей</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="add-link" onclick="toggleSelect(this)">
+    <div class="letter">4</div>
+    <div class="content">
+      <h3>Создавать связи</h3>
+      <p>Drag & drop или режим связывания для соединения узлов</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="delete-link" onclick="toggleSelect(this)">
+    <div class="letter">5</div>
+    <div class="content">
+      <h3>Удалять связи</h3>
+      <p>Клик на связь для удаления</p>
+    </div>
+  </div>
+  
+  <div class="option" data-choice="reorder" onclick="toggleSelect(this)">
+    <div class="letter">6</div>
+    <div class="content">
+      <h3>Перемещать узлы</h3>
+      <p>Drag & drop для изменения позиции</p>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top: 1.5rem; color: #666;">Можно выбрать несколько вариантов</p>
