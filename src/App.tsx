@@ -62,8 +62,8 @@ const initialConnections: Connection[] = [
   { id: 'c5', from: '3', to: '6' },
 ];
 
-let nodeIdCounter = 7;
-let connectionIdCounter = 6;
+const nodeIdCounter = useRef(7);
+export const connectionIdCounter = useRef(6);
 
 function App() {
   const [nodes, setNodes] = useState<TreeNode[]>(initialNodes);
